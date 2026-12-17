@@ -26,14 +26,15 @@ SQLite creates ignored `crm.sqlite` from [schema.sql](database/schema.sql) on st
 
 ## Configuration and verification
 
-Edit the ignored .env in a local editor. Never put keys in the browser. Set GEMINI_API_KEY to enable real extraction, GEMINI_MODEL to a structured-output model (default [gemini-3.6-flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash)), and PROMPT_VERSION to v1 or v2. V2 is the design default pending measurement. MAX_MESSAGES defaults to 3 for the lifetime of a lead. FOLLOW_UP_HOURS defaults to 24. For estimated costs supply INPUT_USD_PER_MILLION and OUTPUT_USD_PER_MILLION using the applicable tier. Blank prices mean unknown. Verify available quota before running both prompts. Synthetic conversations and contact fields go to Google when configured.
+Edit the ignored .env in a local editor. Never put keys in the browser. Set GEMINI_API_KEY to enable real extraction, GEMINI_MODEL to a structured-output model (default gemini-3.1-flash-lite), and PROMPT_VERSION to v1 or v2. V2 is the default. MAX_MESSAGES defaults to 3 for the lifetime of a lead. FOLLOW_UP_HOURS defaults to 24. The example uses [Google's standard text rates](https://aistudio.google.com/docs/pricing) for Flash-Lite in USD per million tokens. Update INPUT_USD_PER_MILLION and OUTPUT_USD_PER_MILLION for your model and tier. Blank prices mean unknown. Verify available quota before running both prompts. Synthetic conversations and contact fields go to Google when configured.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
+$env:EVAL_INTERVAL_SECONDS = '4.2'
 .\.venv\Scripts\python.exe -m evaluation.evaluate
 ```
 
-Tests use isolated databases and require no API access. Evaluation reads [40 labelled cases](dataset/synthetic_leads.json) and writes to [results](evaluation/results). Refresh Evaluation after a run. Check status before quoting results. See [evaluation method and pending report](docs/evaluation_report.md).
+Tests use isolated databases and require no API access. Evaluation reads [40 labelled cases](dataset/synthetic_leads.json) and writes to [results](evaluation/results). Optional pacing spaces cases according to event count. Three consecutive workflow failures stop the run. Check the console and result timestamp before quoting metrics. Refresh Evaluation after a completed run. See [evaluation method and report](docs/evaluation_report.md).
 
 ## Capture API
 

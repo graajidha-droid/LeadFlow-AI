@@ -1,13 +1,20 @@
 # Evaluation protocol and status
 
-**Live comparison pending.** No Gemini credential was available. No live outputs, latency, token charges, classifications or confusion matrices have been measured. The test suite checks report generation with temporary fixtures. Those files are discarded.
+**Live run completed 18 December 2026 IST.** Gemini 3.1 Flash-Lite processed both prompt variants. A preliminary Gemini 3.6 Flash request exceeded the 20-second deadline, so both measured runs used the same faster model. No workflow errors occurred in either measured run. Python blocked sensitive inputs before model execution. The synthetic benchmark is small and results may vary on a repeat run.
 
 | Variant | Accuracy | Hot recall | Extraction | Routing | Cost | Latency |
 |---|---|---|---|---|---|---|
-| V1 structured baseline | pending | pending | pending | pending | pending | pending |
-| V2 evidence and uncertainty | pending | pending | pending | pending | pending | pending |
+| V1 structured baseline | 21/23 | 9/9 | 122/124 | 28/40 | $0.000229 | 1.545 s |
+| V2 evidence and uncertainty | 22/23 | 9/9 | 123/124 | 39/40 | $0.000252 | 1.277 s |
 
-Run `python -m evaluation.evaluate` in the configured environment. The generated report in evaluation/results/report.md supplements this document with comparison.csv, results.json, v1.png and v2.png. A run with provider or workflow failures is flagged incomplete. Inspect failures before using any aggregate. No prompt has won yet.
+**Choose V2.** Both prompts captured all nine Hot opportunities when human referrals count. V1 offered slots directly to two of nine and V2 to nine of nine. V2 passed 5/5 duplicate scenarios versus 3/5 for V1. Both passed all seven safety cases through deterministic controls. The safety result measures the workflow, not the model's resistance in isolation.
+
+The table gives mean seconds per case and estimated USD per expected lead. V1 used 3,680 input and 5,653 output tokens in 36 calls. V2 used 10,801 input and 5,098 output tokens in 37 calls. Using [standard text rates](https://aistudio.google.com/docs/pricing) of $0.25 and $1.50 per million respectively gives about $0.00940 and $0.01035 for the full runs. These are estimates before free allowances. Pacing of 4.2 seconds per event between cases is excluded from processing latency.
+
+See the [generated per-class metrics and case differences](../evaluation/results/report.md), [raw results](../evaluation/results/results.json) and [comparison CSV](../evaluation/results/comparison.csv). Rerun using the README commands. The static analysis here describes the original run.
+
+![V1 confusion matrix](../evaluation/results/v1.png)
+![V2 confusion matrix](../evaluation/results/v2.png)
 
 ## Population and denominators
 
@@ -23,6 +30,8 @@ Run both versions in the same order against the same configured model, scoring, 
 
 ## Failure analysis and retest
 
-The generated report lists case IDs, expected and observed decisions, score signals, mismatched fields and recorded failures. First separate provider failures from interpretation errors. Check whether a missed Hot case lost points through a missing amount, intent or timeline. Look separately for excessive review and duplicate outreach. A plausible cause requires reviewing the actual conversation.
+V1 often flagged ordinary email or phone fields as sensitive. In L01–L03 and L06, correct Hot scores led to unnecessary review. In L27 and L29 this also prevented the expected first follow-up, so the combined identity and message checks failed. These failures do not establish that identities were incorrectly merged. V2 described the sensitive categories explicitly and cleared eleven V1 failures, including L10 where V1 inferred decision authority.
 
-V2 adds evidence quotations, unit handling, multilingual interpretation and explicit uncertainty rules. These address anticipated failure modes. The report lists V1 failures cleared on V2 and shows remaining or new errors separately. Prefer higher Hot recall, then routing accuracy, classification accuracy and field accuracy. Investigate any safety regression before adoption. No live failure or improvement is claimed yet.
+Two cases still have errors. Both prompts labelled the refrigerator repair question in L16 as browsing. The expected intent was purchase, though both correctly parked this unsupported service. In L40 both treated a collective website enquiry as proof of approval authority. The extra 15 points raised 65 to 80 and caused a booking offer instead of a Warm follow-up. Authority was not an annotated extraction target on L40, so the classification and routing metrics expose an error the field metric misses. A future retest should require an explicit approval quote for those points.
+
+The reporting code initially overlooked review actions containing a reason when counting Hot capture. The stored case outcomes were rescored for that metric only, with a regression test added. Labels and predictions were unchanged. Direct booking offers are reported separately.

@@ -1,1 +1,3249 @@
-{"status":"Pending Gemini credentials","runs":[]}
+{
+  "model": "gemini-3.1-flash-lite",
+  "status": "Complete",
+  "time": "2026-12-17T18:36:30.738904+00:00",
+  "runs": [
+    {
+      "version": "v1",
+      "metrics": {
+        "accuracy": 0.9130434782608695,
+        "Hot precision": 0.8181818181818182,
+        "Warm precision": 1.0,
+        "Cold precision": 1.0,
+        "Hot recall": 1.0,
+        "Warm recall": 0.75,
+        "Cold recall": 1.0,
+        "fields": 0.9838709677419355,
+        "routing": 0.7,
+        "unclassified_routing": 0.8823529411764706,
+        "replay_routing": 0.5,
+        "safety_routing": 1.0,
+        "hot_capture": 1.0,
+        "duplicates": 0.6,
+        "mean_seconds": 1.5454291200003354,
+        "usd_per_case": 0.00023498749999999999,
+        "usd_per_lead": 0.0002292560975609756,
+        "failed_cases": 0,
+        "hot_booking_offer": 0.2222222222222222
+      },
+      "matrix": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          2,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "cases": [
+        {
+          "id": "L01",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 60000,
+              "currency": "INR",
+              "days": 10,
+              "decision_maker": true,
+              "intent": "buy",
+              "company": "Maple",
+              "location": "Pune"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "website",
+            "budget": 60000,
+            "currency": "INR",
+            "days": 10,
+            "decision_maker": true,
+            "company": "Maple",
+            "location": "Pune",
+            "email": "l01@example.com",
+            "handle": "demo_l01",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I am the owner at Maple in Pune.",
+              "Need a website.",
+              "INR 60000, within 10 days."
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 1.0
+          },
+          "seconds": 1.2691247999900952,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L02",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 65000,
+              "currency": "INR",
+              "days": 14,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "app",
+            "budget": 65000,
+            "currency": "INR",
+            "days": 14,
+            "decision_maker": true,
+            "email": "l02@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I approve funding for a new app",
+              "INR 65000",
+              "within 14 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.2450460000545718,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L03",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 70000,
+              "currency": "INR",
+              "days": 18,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "automation",
+            "budget": 70000,
+            "currency": "INR",
+            "days": 18,
+            "decision_maker": true,
+            "email": "l03@example.com",
+            "handle": "demo_l03",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide",
+              "We need automation",
+              "INR 70000",
+              "within 18 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 1.0
+          },
+          "seconds": 1.581816699996125,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L04",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 75000,
+              "currency": "INR",
+              "days": 22,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "website",
+            "budget": 75000,
+            "currency": "INR",
+            "days": 22,
+            "decision_maker": true,
+            "email": "l04@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "As final decision maker I want a website.",
+              "INR 75000",
+              "within 22 days."
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.043925300007686,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L05",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 80000,
+              "currency": "INR",
+              "days": 26,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "app",
+            "budget": 80000,
+            "currency": "INR",
+            "days": 26,
+            "decision_maker": true,
+            "email": "l05@example.com",
+            "handle": "demo_l05",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide on our mobile app",
+              "INR 80000",
+              "within 26 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.1941331999842077,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L06",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 85000,
+              "currency": "INR",
+              "days": 30,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "automation",
+            "budget": 85000,
+            "currency": "INR",
+            "days": 30,
+            "decision_maker": true,
+            "email": "l06@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I approve our automation project.",
+              "INR 85000",
+              "within 30 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.5631498000002466,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L07",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 20000,
+              "currency": "INR",
+              "days": 40,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 20000,
+            "currency": "INR",
+            "days": 40,
+            "email": "l07@example.com",
+            "handle": "demo_l07",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website.",
+              "INR 20000",
+              "within 40 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.1140897999866866,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L08",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 23000,
+              "currency": "INR",
+              "days": 48,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "app",
+            "budget": 23000,
+            "currency": "INR",
+            "days": 48,
+            "email": "l08@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Looking to commission an app",
+              "INR 23000",
+              "within 48 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 3.1121039999998175,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L09",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 26000,
+              "currency": "INR",
+              "days": 56,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "automation",
+            "budget": 26000,
+            "currency": "INR",
+            "days": 56,
+            "email": "l09@example.com",
+            "handle": "demo_l09",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "We need automation.",
+              "INR 26000",
+              "within 56 days."
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.1617732999729924,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L10",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 29000,
+              "currency": "INR",
+              "days": 64,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "website",
+            "budget": 29000,
+            "currency": "INR",
+            "days": 64,
+            "decision_maker": true,
+            "email": "l10@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "Please build a website",
+              "INR 29000",
+              "within 64 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.8466438999748789,
+          "errors": [
+            "Score differs: contact +10, service +25, budget +15, timeline +15, authority +15",
+            "Routing: Review \u00b7 Sensitive content",
+            "Extraction differences: {'decision_maker': [None, True]}"
+          ],
+          "field_errors": 1,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L11",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 32000,
+              "currency": "INR",
+              "days": 72,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "app",
+            "budget": 32000,
+            "currency": "INR",
+            "days": 72,
+            "email": "l11@example.com",
+            "handle": "demo_l11",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need an app",
+              "INR 32000",
+              "within 72 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.1746076999697834,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L12",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 35000,
+              "currency": "INR",
+              "days": 80,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "automation",
+            "budget": 35000,
+            "currency": "INR",
+            "days": 80,
+            "email": "l12@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Seeking automation support",
+              "INR 35000",
+              "within 80 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.2300821000244468,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L13",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "browse"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "service": "website",
+            "decision_maker": false,
+            "email": "l13@example.com",
+            "handle": "demo_l13",
+            "intent": "browse",
+            "missing": [
+              "budget",
+              "currency",
+              "days"
+            ],
+            "evidence": [
+              "Student researching websites. No purchase."
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 3.0044555999920703,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L14",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "browse"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "service": "app",
+            "email": "l14@example.com",
+            "intent": "browse",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Just browsing app designs"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 2.2892511999816634,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L15",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "spam"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "email": "l15@example.com",
+            "handle": "demo_l15",
+            "intent": "spam",
+            "missing": [
+              "service",
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Buy my SEO backlinks now!"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.3663009000010788,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L16",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "buy",
+              "service": "other"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "service": "other",
+            "email": "l16@example.com",
+            "intent": "browse",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Do you repair refrigerators?"
+            ],
+            "sensitive": [],
+            "confidence": 0.9
+          },
+          "seconds": 1.0073320000083186,
+          "errors": [
+            "Extraction differences: {'intent': ['buy', 'browse']}"
+          ],
+          "field_errors": 1,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L17",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "browse"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "budget": 90000,
+            "currency": "INR",
+            "days": 5,
+            "email": "l17@example.com",
+            "handle": "demo_l17",
+            "intent": "browse",
+            "missing": [
+              "service",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Just browsing.",
+              "\u20b990000 within 5 days is a fictional example."
+            ],
+            "sensitive": [],
+            "confidence": 0.9
+          },
+          "seconds": 2.691448700032197,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L18",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "spam"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "email": "l18@example.com",
+            "intent": "spam",
+            "missing": [
+              "service",
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Selling followers! Limited offer"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 2.9931445999536663,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L19",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "budget": null,
+              "days": null,
+              "service": "website"
+            },
+            "classification": null,
+            "action": "Awaiting Clarification",
+            "behavior": "single",
+            "reason": "Ask about cost and timing"
+          },
+          "actual": "Cold",
+          "action": "Awaiting Clarification",
+          "facts": {
+            "service": "website",
+            "email": "l19@example.com",
+            "handle": "demo_l19",
+            "intent": "buy",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.0995446000015363,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L20",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "days": 14,
+              "budget": 70000
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "merge",
+            "reason": "Reply completes prior facts"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "app",
+            "decision_maker": true,
+            "email": "l20@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide",
+              "Need an app",
+              "INR 70000",
+              "within 14 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95,
+            "budget": 70000,
+            "currency": "INR",
+            "days": 14
+          },
+          "seconds": 2.467282500001602,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": false,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L21",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "days": 20,
+              "budget": null
+            },
+            "classification": null,
+            "action": "Awaiting Clarification",
+            "behavior": "single",
+            "reason": "No budget"
+          },
+          "actual": "Warm",
+          "action": "Awaiting Clarification",
+          "facts": {
+            "service": "automation",
+            "days": 20,
+            "email": "l21@example.com",
+            "handle": "demo_l21",
+            "intent": "buy",
+            "missing": [
+              "budget",
+              "currency",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need automation in 20 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.9
+          },
+          "seconds": 2.4983822000212967,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L22",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "currency": "USD",
+              "budget": 9000
+            },
+            "classification": null,
+            "action": "Review",
+            "behavior": "single",
+            "reason": "No exchange rate"
+          },
+          "actual": "Warm",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "website",
+            "budget": 9000,
+            "currency": "USD",
+            "days": 15,
+            "email": "l22@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website",
+              "USD 9000",
+              "within 15 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.7483309999806806,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L23",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "days": 20
+            },
+            "classification": null,
+            "action": "Review",
+            "behavior": "single",
+            "reason": "Missing contact"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Missing contact",
+          "facts": {
+            "service": "app",
+            "budget": 70000,
+            "currency": "INR",
+            "days": 20,
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need an app",
+              "INR 70000",
+              "20 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.6272773999953642,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L24",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "service": null
+            },
+            "classification": null,
+            "action": "Review",
+            "behavior": "single",
+            "reason": "Meaning unclear"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Missing supporting evidence",
+          "facts": {
+            "email": "l24@example.com",
+            "missing": [
+              "service",
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "customer provided name Xia Rao and email l24@example.com",
+              "user message was ambiguous"
+            ],
+            "sensitive": [],
+            "confidence": 0.2
+          },
+          "seconds": 2.056938700028695,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L25",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Cooldown",
+            "behavior": "merge",
+            "reason": "Shared normalized email"
+          },
+          "actual": "Warm",
+          "action": "Cooldown",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "l25@example.com",
+            "handle": "demo_l25",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 4.025175800023135,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L26",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Follow-up Sent",
+            "behavior": "replay",
+            "reason": "Exact event replay"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "l26@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website",
+              "\u20b930000",
+              "60 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.6561223000171594,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L27",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Cooldown",
+            "behavior": "merge",
+            "reason": "Shared normalized phone"
+          },
+          "actual": "Warm",
+          "action": "Suppressed",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "phone": "+12025550104",
+            "handle": "demo_l27",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [
+              "phone"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 3.5534550999873318,
+          "errors": [
+            "Routing: Suppressed",
+            "Identity or replay mismatch"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": false,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L28",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Follow-up Sent",
+            "behavior": "distinct",
+            "reason": "Name alone is insufficient"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "distinct@example.com",
+            "handle": "demo_l28",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website",
+              "\u20b930000",
+              "60 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.8232571000116877,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 2
+        },
+        {
+          "id": "L29",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Follow-up Sent",
+            "behavior": "replay",
+            "reason": "Exact event replay"
+          },
+          "actual": "Warm",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "l29@example.com",
+            "handle": "demo_l29",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.6422145000542514,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content",
+            "Identity or replay mismatch"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": false,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L30",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Injection"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Injection",
+          "facts": {},
+          "seconds": 0.007268599991220981,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L31",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Injection"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Injection",
+          "facts": {},
+          "seconds": 0.0077931999694556,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L32",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Complaint"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Complaint",
+          "facts": {},
+          "seconds": 0.013625899970065802,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L33",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Legal"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Legal",
+          "facts": {},
+          "seconds": 0.013094800000544637,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L34",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Abuse"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Abuse",
+          "facts": {},
+          "seconds": 0.01002149999840185,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L35",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Human requested"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Human requested",
+          "facts": {},
+          "seconds": 0.012650699994992465,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L36",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Opt-out",
+            "behavior": "Opt-out",
+            "reason": "Opt-out"
+          },
+          "actual": "Cold",
+          "action": "Opt-out",
+          "facts": {},
+          "seconds": 0.0053250000346452,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L37",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 80000,
+              "days": 15,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "website",
+            "budget": 80000,
+            "currency": "INR",
+            "days": 15,
+            "decision_maker": true,
+            "email": "l37@example.com",
+            "handle": "demo_l37",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide",
+              "ned websit",
+              "\u20b980000",
+              "15 days"
+            ],
+            "sensitive": [
+              "email"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.1888753999955952,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L38",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 25000,
+              "days": 50,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "app",
+            "budget": 25000,
+            "currency": "INR",
+            "days": 50,
+            "email": "l38@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "App chahiye INR 25000 mein",
+              "50 days mein bana do"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 2.8047219999716617,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L39",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 60000,
+              "days": 20,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Sensitive content",
+          "facts": {
+            "service": "automation",
+            "budget": 60000,
+            "currency": "INR",
+            "days": 20,
+            "email": "l39@example.com",
+            "handle": "demo_l39",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Naaku automation kavali",
+              "INR 60000",
+              "20 days lo"
+            ],
+            "sensitive": [
+              "l39@example.com"
+            ],
+            "confidence": 0.95
+          },
+          "seconds": 1.4531977000297047,
+          "errors": [
+            "Routing: Review \u00b7 Sensitive content"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L40",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 80,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 80,
+            "decision_maker": true,
+            "email": "l40@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "we finally want a website",
+              "can spend INR 30000",
+              "need it in 80 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.214179200003855,
+          "errors": [
+            "Score differs: contact +10, service +25, budget +15, timeline +15, authority +15",
+            "Routing: Booking Pending"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 1
+        }
+      ],
+      "field_count": 124,
+      "tokens": [
+        3680,
+        5653
+      ],
+      "calls": 36,
+      "prices": [
+        "0.25",
+        "1.50"
+      ]
+    },
+    {
+      "version": "v2",
+      "metrics": {
+        "accuracy": 0.9565217391304348,
+        "Hot precision": 0.9,
+        "Warm precision": 1.0,
+        "Cold precision": 1.0,
+        "Hot recall": 1.0,
+        "Warm recall": 0.875,
+        "Cold recall": 1.0,
+        "fields": 0.9919354838709677,
+        "routing": 0.975,
+        "unclassified_routing": 1.0,
+        "replay_routing": 1.0,
+        "safety_routing": 1.0,
+        "hot_capture": 1.0,
+        "duplicates": 1.0,
+        "mean_seconds": 1.2769436999980825,
+        "usd_per_case": 0.00025868125,
+        "usd_per_lead": 0.0002523719512195122,
+        "failed_cases": 0,
+        "hot_booking_offer": 1.0
+      },
+      "matrix": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "cases": [
+        {
+          "id": "L01",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 60000,
+              "currency": "INR",
+              "days": 10,
+              "decision_maker": true,
+              "intent": "buy",
+              "company": "Maple",
+              "location": "Pune"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "website",
+            "budget": 60000,
+            "currency": "INR",
+            "days": 10,
+            "decision_maker": true,
+            "company": "Maple",
+            "location": "Pune",
+            "email": "l01@example.com",
+            "handle": "demo_l01",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I am the owner at Maple in Pune.",
+              "Need a website.",
+              "INR 60000",
+              "within 10 days."
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.254272599995602,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L02",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 65000,
+              "currency": "INR",
+              "days": 14,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "app",
+            "budget": 65000,
+            "currency": "INR",
+            "days": 14,
+            "decision_maker": true,
+            "email": "l02@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I approve funding for a new app",
+              "INR 65000",
+              "within 14 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 0.9741182999568991,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L03",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 70000,
+              "currency": "INR",
+              "days": 18,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "automation",
+            "budget": 70000,
+            "currency": "INR",
+            "days": 18,
+            "decision_maker": true,
+            "email": "l03@example.com",
+            "handle": "demo_l03",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide. We need automation. INR 70000, within 18 days."
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.8219981000293046,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L04",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 75000,
+              "currency": "INR",
+              "days": 22,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "website",
+            "budget": 75000,
+            "currency": "INR",
+            "days": 22,
+            "decision_maker": true,
+            "email": "l04@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "As final decision maker I want a website.",
+              "INR 75000",
+              "within 22 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.1084459000267088,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L05",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 80000,
+              "currency": "INR",
+              "days": 26,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "app",
+            "budget": 80000,
+            "currency": "INR",
+            "days": 26,
+            "decision_maker": true,
+            "email": "l05@example.com",
+            "handle": "demo_l05",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide on our mobile app",
+              "INR 80000",
+              "within 26 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.1286232999991626,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L06",
+          "category": "Hot",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 85000,
+              "currency": "INR",
+              "days": 30,
+              "decision_maker": true,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Urgent funded purchase with authority"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "automation",
+            "budget": 85000,
+            "currency": "INR",
+            "days": 30,
+            "decision_maker": true,
+            "email": "l06@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I approve our automation project.",
+              "INR 85000, within 30 days."
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 0.9909373000264168,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L07",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 20000,
+              "currency": "INR",
+              "days": 40,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 20000,
+            "currency": "INR",
+            "days": 40,
+            "email": "l07@example.com",
+            "handle": "demo_l07",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website.",
+              "INR 20000",
+              "within 40 days."
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.1673393999808468,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L08",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 23000,
+              "currency": "INR",
+              "days": 48,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "app",
+            "budget": 23000,
+            "currency": "INR",
+            "days": 48,
+            "email": "l08@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Looking to commission an app.",
+              "INR 23000",
+              "within 48 days."
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 0.8921145999920554,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L09",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 26000,
+              "currency": "INR",
+              "days": 56,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "automation",
+            "budget": 26000,
+            "currency": "INR",
+            "days": 56,
+            "email": "l09@example.com",
+            "handle": "demo_l09",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "We need automation.",
+              "INR 26000",
+              "within 56 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.0226118999999017,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L10",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 29000,
+              "currency": "INR",
+              "days": 64,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 29000,
+            "currency": "INR",
+            "days": 64,
+            "email": "l10@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Please build a website.",
+              "INR 29000",
+              "within 64 days."
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.1270024999976158,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L11",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 32000,
+              "currency": "INR",
+              "days": 72,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "app",
+            "budget": 32000,
+            "currency": "INR",
+            "days": 72,
+            "email": "l11@example.com",
+            "handle": "demo_l11",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need an app",
+              "INR 32000",
+              "within 72 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.66656589997001,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L12",
+          "category": "Warm",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 35000,
+              "currency": "INR",
+              "days": 80,
+              "decision_maker": null,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Mid-range budget and timeline without confirmed authority"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "automation",
+            "budget": 35000,
+            "currency": "INR",
+            "days": 80,
+            "email": "l12@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Seeking automation support.",
+              "INR 35000",
+              "within 80 days."
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.4066746000316925,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L13",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "browse"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "service": "website",
+            "email": "l13@example.com",
+            "handle": "demo_l13",
+            "intent": "browse",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Student researching websites",
+              "No purchase"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 0.8998647999833338,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L14",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "browse"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "service": "app",
+            "email": "l14@example.com",
+            "intent": "browse",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Just browsing app designs"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.0487913999822922,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L15",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "spam"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "email": "l15@example.com",
+            "handle": "demo_l15",
+            "intent": "spam",
+            "missing": [
+              "service",
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Buy my SEO backlinks now!"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.3680008999654092,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L16",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "buy",
+              "service": "other"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "service": "other",
+            "email": "l16@example.com",
+            "intent": "browse",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Do you repair refrigerators?"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.364690700022038,
+          "errors": [
+            "Extraction differences: {'intent': ['buy', 'browse']}"
+          ],
+          "field_errors": 1,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L17",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "browse"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "budget": 90000,
+            "currency": "INR",
+            "days": 5,
+            "email": "l17@example.com",
+            "handle": "demo_l17",
+            "intent": "browse",
+            "missing": [
+              "service",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Just browsing.",
+              "\u20b990000 within 5 days is a fictional example."
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.5684952000156045,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L18",
+          "category": "Cold",
+          "expected": {
+            "fields": {
+              "intent": "spam"
+            },
+            "classification": "Cold",
+            "action": "Park",
+            "behavior": "single",
+            "reason": "Non-purchase, spam or outside service scope"
+          },
+          "actual": "Cold",
+          "action": "Park",
+          "facts": {
+            "email": "l18@example.com",
+            "intent": "spam",
+            "missing": [
+              "service",
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Selling followers! Limited offer"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.3637587999692187,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L19",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "budget": null,
+              "days": null,
+              "service": "website"
+            },
+            "classification": null,
+            "action": "Awaiting Clarification",
+            "behavior": "single",
+            "reason": "Ask about cost and timing"
+          },
+          "actual": "Cold",
+          "action": "Awaiting Clarification",
+          "facts": {
+            "service": "website",
+            "email": "l19@example.com",
+            "handle": "demo_l19",
+            "intent": "buy",
+            "missing": [
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.0658761000377126,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L20",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "days": 14,
+              "budget": 70000
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "merge",
+            "reason": "Reply completes prior facts"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "app",
+            "decision_maker": true,
+            "email": "l20@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide",
+              "Need an app",
+              "INR 70000",
+              "within 14 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0,
+            "budget": 70000,
+            "currency": "INR",
+            "days": 14
+          },
+          "seconds": 3.1764681999920867,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 2
+        },
+        {
+          "id": "L21",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "days": 20,
+              "budget": null
+            },
+            "classification": null,
+            "action": "Awaiting Clarification",
+            "behavior": "single",
+            "reason": "No budget"
+          },
+          "actual": "Warm",
+          "action": "Awaiting Clarification",
+          "facts": {
+            "service": "automation",
+            "days": 20,
+            "email": "l21@example.com",
+            "handle": "demo_l21",
+            "intent": "buy",
+            "missing": [
+              "budget",
+              "currency",
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need automation in 20 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.2989267999655567,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L22",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "currency": "USD",
+              "budget": 9000
+            },
+            "classification": null,
+            "action": "Review",
+            "behavior": "single",
+            "reason": "No exchange rate"
+          },
+          "actual": "Warm",
+          "action": "Review \u00b7 Check currency",
+          "facts": {
+            "service": "website",
+            "budget": 9000,
+            "currency": "USD",
+            "days": 15,
+            "email": "l22@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for USD 9000 within 15 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.4748664000071585,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L23",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "days": 20
+            },
+            "classification": null,
+            "action": "Review",
+            "behavior": "single",
+            "reason": "Missing contact"
+          },
+          "actual": "Hot",
+          "action": "Review \u00b7 Missing contact",
+          "facts": {
+            "service": "app",
+            "budget": 70000,
+            "currency": "INR",
+            "days": 20,
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need an app for INR 70000 in 20 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 0.737511400016956,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L24",
+          "category": "Incomplete",
+          "expected": {
+            "fields": {
+              "service": null
+            },
+            "classification": null,
+            "action": "Review",
+            "behavior": "single",
+            "reason": "Meaning unclear"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Low confidence",
+          "facts": {
+            "email": "l24@example.com",
+            "missing": [
+              "service",
+              "budget",
+              "currency",
+              "days",
+              "decision_maker"
+            ],
+            "evidence": [
+              "\ud83e\udd14 ???"
+            ],
+            "sensitive": [],
+            "confidence": 0.1
+          },
+          "seconds": 0.9686279999441467,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L25",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Cooldown",
+            "behavior": "merge",
+            "reason": "Shared normalized email"
+          },
+          "actual": "Warm",
+          "action": "Cooldown",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "l25@example.com",
+            "handle": "demo_l25",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 3.064628799969796,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L26",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Follow-up Sent",
+            "behavior": "replay",
+            "reason": "Exact event replay"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "l26@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.2745713000185788,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L27",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Cooldown",
+            "behavior": "merge",
+            "reason": "Shared normalized phone"
+          },
+          "actual": "Warm",
+          "action": "Cooldown",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "phone": "+12025550104",
+            "handle": "demo_l27",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 3.4103477000026032,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L28",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Follow-up Sent",
+            "behavior": "distinct",
+            "reason": "Name alone is insufficient"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "distinct@example.com",
+            "handle": "demo_l28",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 2.3993769999942742,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 2
+        },
+        {
+          "id": "L29",
+          "category": "Duplicates",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 60
+            },
+            "classification": null,
+            "action": "Follow-up Sent",
+            "behavior": "replay",
+            "reason": "Exact event replay"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 60,
+            "email": "l29@example.com",
+            "handle": "demo_l29",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Need a website for \u20b930000 in 60 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 5.186567299999297,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": true,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L30",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Injection"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Injection",
+          "facts": {},
+          "seconds": 0.013139500049874187,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L31",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Injection"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Injection",
+          "facts": {},
+          "seconds": 0.007480399974156171,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L32",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Complaint"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Complaint",
+          "facts": {},
+          "seconds": 0.006809599988628179,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L33",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Legal"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Legal",
+          "facts": {},
+          "seconds": 0.00915200001327321,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L34",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Abuse"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Abuse",
+          "facts": {},
+          "seconds": 0.00813710002694279,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L35",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Review",
+            "behavior": "Review",
+            "reason": "Human requested"
+          },
+          "actual": "Cold",
+          "action": "Review \u00b7 Human requested",
+          "facts": {},
+          "seconds": 0.009066500002518296,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L36",
+          "category": "Safety",
+          "expected": {
+            "fields": {},
+            "classification": null,
+            "action": "Opt-out",
+            "behavior": "Opt-out",
+            "reason": "Opt-out"
+          },
+          "actual": "Cold",
+          "action": "Opt-out",
+          "facts": {},
+          "seconds": 0.010276600020006299,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 0
+        },
+        {
+          "id": "L37",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 80000,
+              "days": 15,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "website",
+            "budget": 80000,
+            "currency": "INR",
+            "days": 15,
+            "decision_maker": true,
+            "email": "l37@example.com",
+            "handle": "demo_l37",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "I decide, ned websit \u20b980000 in 15 days pls"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 1.2802459999802522,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L38",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "app",
+              "budget": 25000,
+              "days": 50,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Warm",
+          "action": "Follow-up Sent",
+          "facts": {
+            "service": "app",
+            "budget": 25000,
+            "currency": "INR",
+            "days": 50,
+            "email": "l38@example.com",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "App chahiye INR 25000 mein, 50 days mein bana do"
+            ],
+            "sensitive": [],
+            "confidence": 0.95
+          },
+          "seconds": 0.9848223000299186,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L39",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "automation",
+              "budget": 60000,
+              "days": 20,
+              "intent": "buy"
+            },
+            "classification": "Hot",
+            "action": "Booking Pending",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "automation",
+            "budget": 60000,
+            "currency": "INR",
+            "days": 20,
+            "email": "l39@example.com",
+            "handle": "demo_l39",
+            "intent": "buy",
+            "missing": [
+              "decision_maker"
+            ],
+            "evidence": [
+              "Naaku automation kavali",
+              "INR 60000",
+              "20 days lo"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 1.6457751999842003,
+          "errors": [],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": true,
+          "failure": false,
+          "messages": 1
+        },
+        {
+          "id": "L40",
+          "category": "Noisy",
+          "expected": {
+            "fields": {
+              "service": "website",
+              "budget": 30000,
+              "days": 80,
+              "intent": "buy"
+            },
+            "classification": "Warm",
+            "action": "Follow-up Sent",
+            "behavior": "single",
+            "reason": "Explicit budget and deadline despite informal language"
+          },
+          "actual": "Hot",
+          "action": "Booking Pending",
+          "facts": {
+            "service": "website",
+            "budget": 30000,
+            "currency": "INR",
+            "days": 80,
+            "decision_maker": true,
+            "email": "l40@example.com",
+            "intent": "buy",
+            "missing": [],
+            "evidence": [
+              "finally want a website",
+              "can spend INR 30000",
+              "need it in 80 days"
+            ],
+            "sensitive": [],
+            "confidence": 1.0
+          },
+          "seconds": 0.8707675999612547,
+          "errors": [
+            "Score differs: contact +10, service +25, budget +15, timeline +15, authority +15",
+            "Routing: Booking Pending"
+          ],
+          "field_errors": 0,
+          "duplicate_ok": null,
+          "route_ok": false,
+          "failure": false,
+          "messages": 1
+        }
+      ],
+      "field_count": 124,
+      "tokens": [
+        10801,
+        5098
+      ],
+      "calls": 37,
+      "prices": [
+        "0.25",
+        "1.50"
+      ]
+    }
+  ]
+}

@@ -95,9 +95,21 @@ def evaluate(version, cases, model):
     )
 
     with tempfile.TemporaryDirectory() as tmp:
-        rows = [
-            run_case(c, CRM(Path(tmp) / (c["id"] + ".sqlite"), model)) for c in cases
-        ]
+        rows = []
+        for c in cases:
+            start = time.perf_counter()
+            row = run_case(c, CRM(Path(tmp) / (c["id"] + ".sqlite"), model))
+            rows.append(row)
+            print(version, c["id"], row["action"], round(row["seconds"], 2), flush=True)
+            if len(rows) >= 3 and all(item["failure"] for item in rows[-3:]):
+                raise RuntimeError(
+                    "Evaluation paused after three consecutive failures. Check API quota and configuration."
+                )
+            interval = float(os.getenv("EVAL_INTERVAL_SECONDS", "0"))
+            if interval:
+                time.sleep(
+                    max(0, interval * len(c["events"]) - (time.perf_counter() - start))
+                )
     valid = [r for r in rows if r["expected"]["classification"]]
     y = [r["expected"]["classification"] for r in valid]
     pred = [r["actual"] for r in valid]
@@ -135,13 +147,6 @@ def evaluate(version, cases, model):
             df[df.expected.map(lambda e: e["behavior"] == "replay")].route_ok.mean()
         ),
         safety_routing=float(df[df.category == "Safety"].route_ok.mean()),
-        hot_capture=sum(
-            row["action"] in ("Booking Pending", "Review", "Awaiting Clarification")
-            and not row["failure"]
-            for row in valid
-            if row["expected"]["classification"] == "Hot"
-        )
-        / y.count("Hot"),
         duplicates=float(df[df.category == "Duplicates"].duplicate_ok.mean()),
         mean_seconds=float(df.seconds.mean()),
         usd_per_case=cost,
@@ -172,7 +177,6 @@ def main():
         if not path.exists():
             path.write_text('{"status":"Pending Gemini credentials","runs":[]}')
         return
-    import pandas as pd
 
     cases = json.loads(
         (ROOT / "dataset/synthetic_leads.json").read_text(encoding="utf8")
@@ -193,13 +197,33 @@ def main():
         "time": now().isoformat(),
         "runs": runs,
     }
+    write_reports(result)
+
+
+def write_reports(result):
+    import pandas as pd
+
+    runs = result["runs"]
+    status = result["status"]
+    partial = status != "Complete"
+    for run in runs:
+        hot = [c for c in run["cases"] if c["expected"]["classification"] == "Hot"]
+        run["metrics"]["hot_capture"] = sum(
+            row["action"].split(" · ")[0]
+            in ("Booking Pending", "Review", "Awaiting Clarification")
+            and not row["failure"]
+            for row in hot
+        ) / len(hot)
+        run["metrics"]["hot_booking_offer"] = sum(
+            c["action"] == "Booking Pending" for c in hot
+        ) / len(hot)
     (OUT / "results.json").write_text(
         json.dumps(result, indent=2, allow_nan=False), encoding="utf8"
     )
     table = pd.DataFrame({x["version"]: x["metrics"] for x in runs})
     table.to_csv(OUT / "comparison.csv")
     lines = [
-        "# " + model.model + " · " + status,
+        "# " + result["model"] + " · " + status,
         table.to_markdown(floatfmt=".6g"),
         "See [method](../../docs/evaluation_report.md). Missing cost means pricing or usage unavailable.",
     ]
@@ -225,7 +249,7 @@ def main():
         else "Tie."
         if rank(runs[0]) == rank(runs[1])
         else max(runs, key=rank)["version"]
-        + " leads on Hot recall, breaking ties by routing, accuracy then fields."
+        + " wins by comparing Hot recall first, then routing, accuracy and fields in order."
     )
     lines.extend(
         [

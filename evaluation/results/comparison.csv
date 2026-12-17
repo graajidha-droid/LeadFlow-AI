@@ -1,0 +1,20 @@
+,v1,v2
+accuracy,0.9130434782608695,0.9565217391304348
+Hot precision,0.8181818181818182,0.9
+Warm precision,1.0,1.0
+Cold precision,1.0,1.0
+Hot recall,1.0,1.0
+Warm recall,0.75,0.875
+Cold recall,1.0,1.0
+fields,0.9838709677419355,0.9919354838709677
+routing,0.7,0.975
+unclassified_routing,0.8823529411764706,1.0
+replay_routing,0.5,1.0
+safety_routing,1.0,1.0
+hot_capture,1.0,1.0
+duplicates,0.6,1.0
+mean_seconds,1.5454291200003354,1.2769436999980825
+usd_per_case,0.00023498749999999999,0.00025868125
+usd_per_lead,0.0002292560975609756,0.0002523719512195122
+failed_cases,0.0,0.0
+hot_booking_offer,0.2222222222222222,1.0

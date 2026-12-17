@@ -20,7 +20,7 @@ class Gemini:
         if version not in ("v1", "v2"):
             raise ValueError("Set PROMPT_VERSION to v1 or v2")
         self.version = version
-        self.model = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+        self.model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
         self.prompt = (ROOT / f"prompts/qualification_{version}.txt").read_text(
             encoding="utf8"
         )
