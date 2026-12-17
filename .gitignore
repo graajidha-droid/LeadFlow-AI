@@ -1,0 +1,17 @@
+.env*
+!.env.example
+*.sqlite*
+*.db*
+*.pem
+*credentials*.json
+*secret*.json
+*token*.json
+.venv/
+__pycache__/
+.*cache/
+node_modules/
+dist/
+*.log
+*.docx
+*.mp4
+.tmp*

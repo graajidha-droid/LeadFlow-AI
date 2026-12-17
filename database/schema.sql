@@ -1,0 +1,8 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS leads(id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS identities(key TEXT PRIMARY KEY, lead TEXT REFERENCES leads);
+CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, lead TEXT REFERENCES leads, result TEXT);
+CREATE TABLE IF NOT EXISTS actions(id TEXT PRIMARY KEY, lead TEXT REFERENCES leads, slot TEXT UNIQUE);
+CREATE TABLE IF NOT EXISTS reviews(id INTEGER PRIMARY KEY, lead TEXT REFERENCES leads, reason TEXT, owner TEXT, status TEXT DEFAULT 'Pending', notes TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS audit(time TEXT, lead TEXT, input TEXT, output TEXT, decision TEXT, action TEXT, model TEXT, prompt TEXT);
+CREATE TABLE IF NOT EXISTS errors(time TEXT, event TEXT, operation TEXT, detail TEXT);

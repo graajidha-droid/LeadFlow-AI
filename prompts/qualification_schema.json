@@ -1,0 +1,194 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "anyOf": [
+        {
+          "enum": [
+            "website",
+            "app",
+            "automation",
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Service"
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Budget"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Currency"
+    },
+    "days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Days"
+    },
+    "decision_maker": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Decision Maker"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Company"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Location"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Email"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Phone"
+    },
+    "handle": {
+      "anyOf": [
+        {
+          "maxLength": 3000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Handle"
+    },
+    "intent": {
+      "anyOf": [
+        {
+          "enum": [
+            "buy",
+            "browse",
+            "spam"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Intent"
+    },
+    "missing": {
+      "items": {
+        "maxLength": 3000,
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "maxLength": 3000,
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "sensitive": {
+      "items": {
+        "maxLength": 3000,
+        "type": "string"
+      },
+      "title": "Sensitive",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "service",
+    "budget",
+    "currency",
+    "days",
+    "decision_maker",
+    "company",
+    "location",
+    "email",
+    "phone",
+    "handle",
+    "intent",
+    "missing",
+    "evidence",
+    "sensitive",
+    "confidence"
+  ],
+  "title": "Facts",
+  "type": "object"
+}
