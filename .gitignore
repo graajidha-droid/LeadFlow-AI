@@ -1,4 +1,6 @@
 .env*
+.streamlit/secrets*.toml
+secrets.toml
 !.env.example
 *.sqlite*
 *.db*

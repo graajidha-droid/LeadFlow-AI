@@ -13,7 +13,7 @@ load_dotenv(ROOT / ".env")
 
 
 class Gemini:
-    def __init__(self, version):
+    def __init__(self, version, *, api_key=None):
         from google import genai
         from google.genai import types
 
@@ -25,7 +25,7 @@ class Gemini:
             encoding="utf8"
         )
         self.client = genai.Client(
-            api_key=os.environ["GEMINI_API_KEY"],
+            api_key=api_key if api_key is not None else os.environ["GEMINI_API_KEY"],
             http_options=types.HttpOptions(
                 timeout=20000, retry_options=types.HttpRetryOptions(attempts=1)
             ),

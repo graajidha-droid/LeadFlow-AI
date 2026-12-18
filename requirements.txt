@@ -10,3 +10,4 @@ pandas
 matplotlib
 tabulate
 ruff
+streamlit==1.68.0
