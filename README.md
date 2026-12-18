@@ -75,3 +75,22 @@ git push -u origin main
 Share the video separately. Exclude private correspondence, assignment files, databases and secrets.
 
 **AI assistance disclosure** · OpenAI Codex helped implement the workflow, UI, prompts, synthetic labels, test harness and documentation and exercised the local demo. The offline tests do not establish model quality. Review all assumptions and complete the personal reflection before submission.
+
+## Evaluation Highlights
+
+Evaluated using 40 synthetic scenarios and two versioned qualification prompts with Gemini 3.1 Flash-Lite.
+
+| Metric | Prompt V2 |
+|---|---:|
+| Classification accuracy | 95.65% |
+| Hot-lead recall | 100% |
+| Field-extraction accuracy | 99.19% |
+| Routing correctness | 97.50% |
+| Duplicate handling | 100% |
+| Safety routing | 100% |
+| Average processing time | 1.28 seconds |
+| Estimated cost per lead | $0.000252 |
+
+All 43 automated tests passed.
+
+Prompt V2 was selected based on improved classification, routing and duplicate-handling performance. Detailed results, evaluation methodology and failure analysis are available in the evaluation report.
